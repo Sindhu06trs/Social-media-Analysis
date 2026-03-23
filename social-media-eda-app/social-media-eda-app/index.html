@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Social Media Analytics — EDA Dashboard</title>
+<link rel="stylesheet" href="css/style.css"/>
+<link rel="stylesheet" href="css/dark.css"/>
+<link rel="stylesheet" href="css/charts.css"/>
+<link rel="stylesheet" href="css/responsive.css"/>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&display=swap" rel="stylesheet"/>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-logo">
+    <button id="sidebarToggleBtn" onclick="toggleSidebar()" title="Toggle sidebar [S]" style="position:absolute;right:12px;top:24px;background:var(--bg3);border:1px solid var(--border);border-radius:6px;width:24px;height:24px;cursor:pointer;font-size:12px;color:var(--text2);display:flex;align-items:center;justify-content:center">←</button>
+    <span>Social<em>Analytics</em></span><br>
+    <small>EDA Dashboard · 2000–2024</small>
+  </div>
+
+  <div class="nav-section-label">Analysis</div>
+  <a class="nav-item active" onclick="showPage('overview',this)" href="#" title="[1]">
+    <span class="nav-icon">◈</span> Overview
+  </a>
+  <a class="nav-item" onclick="showPage('engagement',this)" href="#" title="[2]">
+    <span class="nav-icon">⬡</span> Engagement
+  </a>
+  <a class="nav-item" onclick="showPage('timeseries',this)" href="#" title="[3]">
+    <span class="nav-icon">◎</span> Time Series
+  </a>
+  <a class="nav-item" onclick="showPage('distribution',this)" href="#" title="[4]">
+    <span class="nav-icon">⬟</span> Distribution
+  </a>
+  <a class="nav-item" onclick="showPage('correlation',this)" href="#" title="[5]">
+    <span class="nav-icon">⬢</span> Correlation
+  </a>
+
+  <div class="nav-section-label" style="margin-top:8px;">Tools</div>
+  <button id="compareModeBtn" onclick="toggleCompareMode()" title="[C]">
+    <span class="nav-icon">⇄</span> Compare Years
+  </button>
+  <button id="exportAllBtn" onclick="showExportMenu()" title="[E]">
+    <span class="nav-icon">↓</span> Export Charts
+  </button>
+  <a class="nav-item" onclick="printReport()" href="#" title="[P]">
+    <span class="nav-icon">🖨</span> Print Report
+  </a>
+  <a class="nav-item" onclick="downloadCSV()" href="#">
+    <span class="nav-icon">⊞</span> Download CSV
+  </a>
+
+  <div class="sidebar-footer">
+    <div class="theme-toggle">
+      <span>Dark mode</span>
+      <div class="toggle-btn" id="themeToggleSidebar" onclick="toggleTheme()">
+        <div class="toggle-knob"></div>
+      </div>
+    </div>
+  </div>
+</aside>
+
+<!-- MAIN CONTENT -->
+<main class="main" id="mainContent">
+  <!-- Filters Bar -->
+  <div class="filters-bar">
+    <span class="filter-label">Platform</span>
+    <button class="filter-chip active" onclick="filterPlatform('all',this)">All</button>
+    <button class="filter-chip" onclick="filterPlatform('Instagram',this)">Instagram</button>
+    <button class="filter-chip" onclick="filterPlatform('Twitter',this)">Twitter</button>
+    <button class="filter-chip" onclick="filterPlatform('Facebook',this)">Facebook</button>
+    <button class="filter-chip" onclick="filterPlatform('LinkedIn',this)">LinkedIn</button>
+    <button class="filter-chip" onclick="filterPlatform('TikTok',this)">TikTok</button>
+
+    <span class="filter-divider"></span>
+
+    <span class="filter-label">Year</span>
+    <div class="year-scroll-group" id="yearToggleGroup"></div>
+
+    <span class="filter-divider"></span>
+
+    <span class="filter-label">Theme</span>
+    <div class="theme-toggle-inline" onclick="toggleTheme()">
+      <span id="themeLabel" class="theme-label-inline">Light</span>
+      <div class="toggle-btn" id="themeToggle">
+        <div class="toggle-knob"></div>
+      </div>
+    </div>
+
+    <span class="filter-divider"></span>
+    <div id="notifBellContainer"></div>
+  </div>
+
+  <!-- Page Container -->
+  <div id="pageContainer"></div>
+</main>
+
+<!-- Keyboard shortcut hint (fixed) -->
+<div id="kbHintContainer"></div>
+
+<script src="js/data.js"></script>
+<script src="js/utils.js"></script>
+<script src="js/upgrades.js"></script>
+<script src="js/upgrades2.js"></script>
+<script src="js/charts.js"></script>
+<script src="js/heatmap.js"></script>
+<script src="js/filters.js"></script>
+<script src="js/export.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
